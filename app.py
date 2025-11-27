@@ -69,7 +69,7 @@ def hello():
             </style>
         </head>
         <body>
-            <h1>✨ Bienvenido Juan Fernando Cuaspud Velasco ✨</h1>
+            <h1>examen</h1>
             <p>¡Prepárate para jugar al clásico <b>Juego del Gato</b> con estilo!</p>
 
             <div id="board"></div>
