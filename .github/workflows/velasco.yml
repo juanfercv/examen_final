@@ -35,4 +35,4 @@ jobs:
       with:
         push: true
         tags: ghcr.io/juanfercv/juancuaspud:latest
-    - name: 🧾 Mostrar variables básicas (solo locales, no secretos)
+    
