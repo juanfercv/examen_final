@@ -2,7 +2,7 @@ version: "3.9"
 
 services:
   velasco:
-    image: velasco:1.0.5
+    image: ghcr.io/juanfercv/examen_final:1.0.5
     build: .
     deploy:
       replicas: 1

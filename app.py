@@ -8,55 +8,73 @@ def hello():
     return """
     <html>
         <head>
-            <title>Juego del Gato</title>
+            <title>🎮 Juego del Gato</title>
             <style>
                 body { 
-                    background-color: #f0f8ff; 
-                    font-family: Arial, sans-serif; 
+                    background: linear-gradient(135deg, #ff9a9e, #fad0c4); 
+                    font-family: 'Comic Sans MS', cursive, sans-serif; 
                     text-align: center; 
                     margin-top: 50px;
+                    color: #222;
                 }
-                h1 { color: #2e8b57; }
+                h1 { 
+                    color: #fff; 
+                    text-shadow: 2px 2px 4px #000; 
+                    font-size: 2.5em;
+                }
                 #board {
                     display: grid;
-                    grid-template-columns: repeat(3, 100px);
-                    grid-template-rows: repeat(3, 100px);
-                    gap: 5px;
+                    grid-template-columns: repeat(3, 120px);
+                    grid-template-rows: repeat(3, 120px);
+                    gap: 10px;
                     justify-content: center;
-                    margin-top: 20px;
+                    margin-top: 30px;
                 }
                 .cell {
                     background: #fff;
-                    border: 2px solid #2e8b57;
-                    font-size: 2em;
+                    border-radius: 15px;
+                    border: 3px solid #ff6f61;
+                    font-size: 2.5em;
                     display: flex;
                     align-items: center;
                     justify-content: center;
                     cursor: pointer;
+                    transition: transform 0.2s, background 0.3s;
+                }
+                .cell:hover {
+                    transform: scale(1.1);
+                    background: #ffe0e0;
                 }
                 #status {
-                    margin-top: 20px;
-                    font-size: 18px;
-                    color: #333;
+                    margin-top: 25px;
+                    font-size: 20px;
+                    font-weight: bold;
+                    color: #fff;
+                    text-shadow: 1px 1px 3px #000;
                 }
                 button {
-                    margin-top: 15px;
-                    padding: 10px 20px;
-                    font-size: 16px;
-                    background: #2e8b57;
+                    margin-top: 20px;
+                    padding: 12px 25px;
+                    font-size: 18px;
+                    background: #ff6f61;
                     color: white;
                     border: none;
+                    border-radius: 8px;
                     cursor: pointer;
+                    transition: background 0.3s;
+                }
+                button:hover {
+                    background: #ff3b2e;
                 }
             </style>
         </head>
         <body>
-            <h1>Hola Juan Fernando Cuaspud Velasco 👋</h1>
-            <p>¡Bienvenido a tu aplicación Flask!</p>
+            <h1>✨ Bienvenido Juan Fernando Cuaspud Velasco ✨</h1>
+            <p>¡Prepárate para jugar al clásico <b>Juego del Gato</b> con estilo!</p>
 
             <div id="board"></div>
             <div id="status">Turno de X</div>
-            <button onclick="resetGame()">Reiniciar</button>
+            <button onclick="resetGame()">🔄 Reiniciar</button>
 
             <script>
                 let board = ["", "", "", "", "", "", "", "", ""];
@@ -81,10 +99,10 @@ def hello():
                     if (board[index] === "" && gameActive) {
                         board[index] = currentPlayer;
                         if (checkWinner()) {
-                            statusElement.textContent = "¡Ganó " + currentPlayer + "!";
+                            statusElement.textContent = "🎉 ¡Ganó " + currentPlayer + "!";
                             gameActive = false;
                         } else if (board.every(cell => cell !== "")) {
-                            statusElement.textContent = "¡Empate!";
+                            statusElement.textContent = "🤝 ¡Empate!";
                             gameActive = false;
                         } else {
                             currentPlayer = currentPlayer === "X" ? "O" : "X";
@@ -96,9 +114,9 @@ def hello():
 
                 function checkWinner() {
                     const winPatterns = [
-                        [0,1,2],[3,4,5],[6,7,8], // filas
-                        [0,3,6],[1,4,7],[2,5,8], // columnas
-                        [0,4,8],[2,4,6]          // diagonales
+                        [0,1,2],[3,4,5],[6,7,8], 
+                        [0,3,6],[1,4,7],[2,5,8], 
+                        [0,4,8],[2,4,6]          
                     ];
                     return winPatterns.some(pattern => 
                         pattern.every(index => board[index] === currentPlayer)
@@ -118,6 +136,7 @@ def hello():
         </body>
     </html>
     """
+
 
 
 

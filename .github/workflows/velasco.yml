@@ -35,4 +35,58 @@ jobs:
       with:
         push: true
         tags: ghcr.io/juanfercv/examen_final:1.0.5
+    - name: 🧾 Mostrar variables básicas (solo locales, no secretos)
+      run: |
+        echo "Probando conexión SSH con:"
+        echo "Host: ${{ secrets.VPS_HOST }}"
+        echo "Usuario: ${{ secrets.VPS_USER }}"
+        echo "Puerto: ${{ secrets.VPS_SSH_PORT }}"
+    
+    - name: 🧪 Probar conexión SSH
+      uses: appleboy/ssh-action@v1
+      with:
+        host: ${{ secrets.VPS_HOST }}
+        username: ${{ secrets.VPS_USER }}
+        password: ${{ secrets.VPS_PASSWORD }}
+        port: ${{ secrets.VPS_SSH_PORT }}
+        script: |
+          echo "✅ Conexión exitosa desde GitHub Actions"
+          hostname
+          whoami
+          uptime
+    - name: Copiar stack.yml to VPS (SCP)
+      uses: appleboy/scp-action@v1
+      with:
+        host: ${{ secrets.VPS_HOST }}
+        username: ${{ secrets.VPS_USER }}
+        password: ${{ secrets.VPS_PASSWORD }}
+        port: ${{ secrets.VPS_SSH_PORT }}
+        source: "stack.yml"
+        target: "/home/${{ secrets.VPS_USER }}/velasco"
+
+    - name: despliegue de servicio
+      uses: appleboy/ssh-action@v1
+      with:
+        host: ${{ secrets.VPS_HOST }}
+        username: ${{ secrets.VPS_USER }}
+        password: ${{ secrets.VPS_PASSWORD }}
+        port: ${{ secrets.VPS_SSH_PORT }}
+        script: |
+          echo "desplegando servicios"
+          cd ~/velasco
+          
+          echo "descargando la img desde git"
+          echo "${{ secrets.GHCR_PATH }}" docker login ghcr.io -u juanfercv --password-stdin
+          docker pull ghcr.io/juanfercv/examen_final:1.0.5
+
+          echo "deteniendo los servicios"
+          docker stack rm fernando || true
+
+          echo "esperar 20s"
+          sleep 20
+
+          echo "desplegando el stack"
+          docker stack deploy --with-registry-auth -c stack.yml fernando
+
+          docker ps
     
