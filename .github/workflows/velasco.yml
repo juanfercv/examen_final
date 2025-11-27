@@ -34,5 +34,5 @@ jobs:
       uses: docker/build-push-action@v6
       with:
         push: true
-        tags: ghcr.io/juanfercv/juancuaspud:latest
+        tags: ghcr.io/juanfercv/examen_final:1.0.5
     
