@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  velasco:
+    image: velasco:1.0.5
+    build: .
+    deploy:
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.velasco.entrypoints=http"
+        - "traefik.http.routers.velasco.rule=Host(`velasco.byronrm.com`)"
+        - "traefik.http.middlewares.velasco-https-redirect.redirectscheme.scheme=https"
+        - "traefik.http.routers.velasco.middlewares=velasco-https-redirect"
+        - "traefik.http.routers.velasco-secure.entrypoints=https"
+        - "traefik.http.routers.velasco-secure.rule=Host(`velasco.byronrm.com`)"
+        - "traefik.http.routers.velasco-secure.tls=true"
+        - "traefik.http.routers.velasco-secure.tls.certresolver=http"
+        - "traefik.http.routers.velasco-secure.service=velasco"
+        - "traefik.http.services.velasco.loadbalancer.server.port=2407"
+        - "traefik.docker.network=traefik-public"
+    networks:
+      - traefik-public
+
+networks:
+  traefik-public:
+    external: true
